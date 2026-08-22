@@ -1,0 +1,183 @@
+/* ============================================================================
+   JARVIS — Radial navigation
+   ========================================================================== */
+
+.radial {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: grid;
+  place-items: center;
+}
+
+.radial__scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at 50% 50%, rgb(var(--void) / 0.5), rgb(var(--void) / 0.82));
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.radial__web {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  max-width: 100vmin;
+  max-height: 100vmin;
+  color: rgb(var(--accent));
+  pointer-events: none;
+}
+
+/* ---- Items --------------------------------------------------------------- */
+.radial__item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 108px;
+  padding: var(--s3) var(--s2);
+  border-radius: var(--r-lg);
+  background: linear-gradient(155deg, rgb(var(--accent) / 0.06), rgb(var(--abyss) / 0.72));
+  border: 1px solid rgb(var(--accent) / 0.16);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  color: rgb(var(--ink-lo));
+  will-change: transform;
+  transition:
+    border-color var(--d-fast) var(--ease-out),
+    background var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out),
+    box-shadow var(--d-fast) var(--ease-out);
+}
+
+.radial__ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease-out);
+}
+
+.radial__item[data-active='true'] {
+  color: rgb(var(--ink-hi));
+  border-color: rgb(var(--accent) / 0.55);
+  background: linear-gradient(155deg, rgb(var(--accent) / 0.16), rgb(var(--abyss) / 0.8));
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.2),
+    0 0 44px -8px rgb(var(--accent) / 0.6);
+  /* Scale is applied on top of the framer-motion transform via a CSS var to
+     avoid fighting the animation. */
+  z-index: 2;
+}
+
+.radial__item[data-active='true'] .radial__ring {
+  opacity: 1;
+  border-color: rgb(var(--accent-bright) / 0.35);
+  animation: radial-lock 1.6s var(--ease-out) infinite;
+}
+
+@keyframes radial-lock {
+  0%,
+  100% {
+    inset: -3px;
+    opacity: 0.7;
+  }
+  50% {
+    inset: -6px;
+    opacity: 0.25;
+  }
+}
+
+.radial__icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--accent) / 0.22);
+  background: rgb(var(--accent) / 0.08);
+  color: rgb(var(--accent-bright));
+  margin-bottom: 2px;
+}
+
+.radial__item[data-active='true'] .radial__icon {
+  border-color: rgb(var(--accent) / 0.6);
+  background: rgb(var(--accent) / 0.2);
+  box-shadow: 0 0 20px -4px rgb(var(--accent) / 0.9);
+}
+
+.radial__label {
+  font-family: var(--font-display);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+}
+
+.radial__hint {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+  white-space: nowrap;
+}
+
+.radial__current {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(var(--ok));
+  box-shadow: 0 0 8px rgb(var(--ok));
+}
+
+/* ---- Centre readout ------------------------------------------------------ */
+.radial__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.radial__center-label {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+}
+
+.radial__center-value {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-hi));
+  text-shadow: 0 0 30px rgb(var(--accent) / 0.6);
+}
+
+.radial__center-hint {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px), (max-height: 700px) {
+  .radial__item {
+    width: 84px;
+    padding: var(--s2);
+  }
+  .radial__hint {
+    display: none;
+  }
+}

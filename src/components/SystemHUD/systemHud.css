@@ -1,0 +1,149 @@
+/* ============================================================================
+   JARVIS — System HUD (bottom-left)
+   ========================================================================== */
+
+.shud {
+  position: fixed;
+  left: var(--hud-inset);
+  bottom: var(--hud-inset);
+  z-index: var(--z-hud);
+  width: 218px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s3) var(--s3) var(--s2);
+  pointer-events: none;
+  user-select: none;
+  /* No panel chrome here — telemetry should feel etched onto the glass. */
+  border-left: 1px solid rgb(var(--accent) / 0.18);
+}
+
+.shud::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 1px;
+  height: 26px;
+  background: rgb(var(--accent-bright) / 0.8);
+  box-shadow: 0 0 10px rgb(var(--accent) / 0.9);
+}
+
+.shud__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+}
+
+.shud__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shud__bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent) / 0.14);
+  overflow: hidden;
+}
+.shud__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--accent) / 0.55), rgb(var(--accent-bright)));
+  box-shadow: 0 0 6px rgb(var(--accent) / 0.6);
+  transition: width 700ms var(--ease-out);
+}
+.shud__bar[data-tone='warn'] span {
+  background: linear-gradient(90deg, rgb(var(--warn) / 0.6), rgb(var(--warn)));
+  box-shadow: 0 0 6px rgb(var(--warn) / 0.7);
+}
+.shud__bar[data-tone='alert'] span {
+  background: linear-gradient(90deg, rgb(var(--alert) / 0.6), rgb(var(--alert)));
+  box-shadow: 0 0 8px rgb(var(--alert) / 0.8);
+}
+
+.shud__spark-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  color: rgb(var(--accent));
+}
+
+.shud__spark {
+  display: block;
+  flex: 1;
+}
+
+.shud__temp {
+  color: rgb(var(--ink-lo));
+}
+
+.shud__flags {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px var(--s2);
+}
+
+.shud__flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+}
+
+.shud__flag em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--t-nano);
+  letter-spacing: 0.04em;
+  color: rgb(var(--ink-faint) / 0.75);
+  margin-left: auto;
+}
+
+.shud__led {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(var(--ink-faint) / 0.5);
+  flex: none;
+}
+
+.shud__flag[data-on='true'] {
+  color: rgb(var(--ink-lo));
+}
+.shud__flag[data-on='true'] em {
+  color: rgb(var(--accent-bright) / 0.9);
+}
+.shud__flag[data-on='true'] .shud__led {
+  background: rgb(var(--accent-bright));
+  box-shadow: 0 0 7px rgb(var(--accent) / 0.9);
+}
+
+.shud__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid rgb(var(--accent) / 0.1);
+  color: rgb(var(--ink-faint));
+}
+.shud__foot .hud-value {
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+}
+
+@media (max-width: 1100px) {
+  .shud {
+    width: 190px;
+  }
+  .shud__flags {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,218 @@
+/* ============================================================================
+   JARVIS — Holographic panel surface
+   ========================================================================== */
+
+.panel {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --sheen-x: 50%;
+  --sheen-y: 0%;
+
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-panel);
+  border: 1px solid rgb(var(--accent) / 0.16);
+  padding: var(--s4) var(--s4) var(--s4);
+  color: rgb(var(--ink));
+  overflow: hidden;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+/* A hairline of light along the top edge — reads as a projected surface. */
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgb(var(--accent-bright) / 0.55) 32%,
+    rgb(var(--accent-bright) / 0.18) 68%,
+    transparent 94%
+  );
+  pointer-events: none;
+}
+
+.panel[data-glow='on']::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    150deg,
+    rgb(var(--accent) / 0.35),
+    transparent 42%,
+    transparent 62%,
+    rgb(var(--violet) / 0.22)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.panel--tilt {
+  transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 380ms var(--ease-out);
+}
+
+/* Specular sheen tracking the cursor. */
+.panel__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    68% 52% at var(--sheen-x) var(--sheen-y),
+    rgb(var(--accent-bright) / 0.09),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--d-mid) var(--ease-out);
+}
+.panel:hover .panel__sheen {
+  opacity: 1;
+}
+
+/* ---- Corner brackets ----------------------------------------------------- */
+.panel__bracket {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgb(var(--accent) / 0.55);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.panel__bracket--tl {
+  top: 6px;
+  left: 6px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 3px;
+}
+.panel__bracket--tr {
+  top: 6px;
+  right: 6px;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 3px;
+}
+.panel__bracket--bl {
+  bottom: 6px;
+  left: 6px;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 3px;
+}
+.panel__bracket--br {
+  bottom: 6px;
+  right: 6px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 3px;
+}
+
+/* ---- Header -------------------------------------------------------------- */
+.panel__head {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-bottom: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-lo));
+  white-space: nowrap;
+}
+
+.panel__meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  letter-spacing: 0.08em;
+  color: rgb(var(--ink-faint));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panel__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--accent) / 0.4),
+    rgb(var(--accent) / 0.08) 55%,
+    transparent
+  );
+}
+
+.panel__body {
+  position: relative;
+}
+
+.panel__foot {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid rgb(var(--accent) / 0.12);
+}
+
+/* ---- Tones --------------------------------------------------------------- */
+.panel[data-tone='alert'] {
+  border-color: rgb(var(--alert) / 0.34);
+  box-shadow:
+    0 0 0 1px rgb(var(--alert) / 0.16),
+    0 18px 60px -24px rgb(0 0 0 / 0.9),
+    0 0 48px -16px rgb(var(--alert) / 0.45);
+}
+.panel[data-tone='alert']::before {
+  background: linear-gradient(90deg, transparent, rgb(var(--alert) / 0.6) 40%, transparent);
+}
+.panel[data-tone='success'] {
+  border-color: rgb(var(--ok) / 0.3);
+}
+.panel[data-tone='muted'] {
+  background: linear-gradient(150deg, rgb(var(--plate) / 0.4), rgb(var(--abyss) / 0.5));
+  border-color: rgb(var(--accent) / 0.1);
+}
+
+/* ---- Interactive rows ---------------------------------------------------- */
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s2) var(--s2);
+  border-radius: var(--r-md);
+  transition:
+    background var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+.panel-row + .panel-row {
+  margin-top: 2px;
+}
+.panel-row:hover {
+  background: rgb(var(--accent) / 0.07);
+}

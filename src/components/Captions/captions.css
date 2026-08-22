@@ -1,0 +1,127 @@
+/* ============================================================================
+   JARVIS — Captions
+   ========================================================================== */
+
+.caption {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, 78vw);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: var(--z-stage);
+}
+
+/* Positioned relative to the stage, clear of the orb's glow. */
+.caption--user {
+  bottom: calc(50% + clamp(200px, 21vh, 300px));
+}
+
+.caption--jarvis {
+  top: calc(50% + clamp(200px, 21vh, 300px));
+}
+
+.caption__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  text-align: center;
+}
+
+.caption__role {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+}
+
+.caption__role--jarvis {
+  color: rgb(var(--accent) / 0.85);
+}
+
+.caption__text {
+  margin: 0;
+  font-family: var(--font-read);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.caption__text--user {
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 300;
+  color: rgb(var(--ink-hi));
+  letter-spacing: -0.005em;
+  text-shadow: 0 2px 26px rgb(0 0 0 / 0.7);
+}
+
+.caption__quote {
+  color: rgb(var(--accent) / 0.6);
+  font-weight: 300;
+}
+
+.caption__text--jarvis {
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 400;
+  color: rgb(var(--ink));
+  max-width: 60ch;
+  text-shadow: 0 2px 22px rgb(0 0 0 / 0.75);
+}
+
+/* Streaming caret while capture is live. */
+.caption__caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: rgb(var(--accent-bright));
+  box-shadow: 0 0 8px rgb(var(--accent));
+  animation: caption-caret 1s steps(2) infinite;
+}
+
+@keyframes caption-caret {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Thinking indicator: three drifting nodes, not a spinner. */
+.caption__thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.caption__thinking i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 10px rgb(var(--accent) / 0.9);
+  animation: caption-think 1.5s var(--ease-in-out) infinite;
+}
+.caption__thinking i:nth-child(2) {
+  animation-delay: 0.18s;
+}
+.caption__thinking i:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+@keyframes caption-think {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translateY(0) scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+}

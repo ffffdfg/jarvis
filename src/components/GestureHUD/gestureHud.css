@@ -1,0 +1,237 @@
+/* ============================================================================
+   JARVIS — Hand tracking HUD
+   ========================================================================== */
+
+.ghud {
+  position: fixed;
+  right: var(--hud-inset);
+  bottom: calc(var(--hud-inset) + 58px);
+  z-index: var(--z-hud);
+  width: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, rgb(var(--accent) / 0.08), rgb(var(--abyss) / 0.72));
+  border: 1px solid rgb(var(--accent) / 0.2);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: var(--shadow-panel);
+  pointer-events: auto;
+}
+
+.ghud__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.ghud__title {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-lo));
+}
+
+.ghud__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  letter-spacing: 0.08em;
+  color: rgb(var(--ok));
+  text-transform: uppercase;
+}
+
+.ghud__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--ok));
+  box-shadow: 0 0 8px rgb(var(--ok) / 0.9);
+  animation: ghud-blink 2s var(--ease-in-out) infinite;
+}
+
+@keyframes ghud-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---- Tracking stage ------------------------------------------------------ */
+.ghud__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(70% 70% at 50% 60%, rgb(var(--accent) / 0.07), transparent 70%),
+    rgb(var(--void) / 0.5);
+  border: 1px solid rgb(var(--accent) / 0.12);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.ghud__canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.ghud__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--accent) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.6;
+}
+
+.ghud__corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgb(var(--accent) / 0.6);
+  z-index: 2;
+}
+.ghud__corner--tl {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.ghud__corner--tr {
+  top: 5px;
+  right: 5px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.ghud__corner--bl {
+  bottom: 5px;
+  left: 5px;
+  border-right: 0;
+  border-top: 0;
+}
+.ghud__corner--br {
+  bottom: 5px;
+  right: 5px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* ---- Readout ------------------------------------------------------------- */
+.ghud__readout {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ghud__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.ghud__pose {
+  font-family: var(--font-mono);
+  font-size: var(--t-tiny);
+  color: rgb(var(--accent-bright));
+  letter-spacing: 0.04em;
+}
+
+.ghud__meter {
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent) / 0.14);
+  overflow: hidden;
+}
+.ghud__meter span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(var(--accent) / 0.6), rgb(var(--accent-bright)));
+  box-shadow: 0 0 8px rgb(var(--accent) / 0.7);
+  transition: width 220ms var(--ease-out);
+}
+
+.ghud__action {
+  font-family: var(--font-ui);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink-lo));
+  padding: 5px var(--s2);
+  border-radius: var(--r-sm);
+  background: rgb(var(--accent) / 0.1);
+  border-left: 2px solid rgb(var(--accent) / 0.7);
+}
+
+/* ---- Legend -------------------------------------------------------------- */
+.ghud__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  width: 100%;
+  padding: 5px 0;
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+  transition: color var(--d-fast) var(--ease-out);
+}
+.ghud__toggle:hover {
+  color: rgb(var(--accent-bright));
+}
+
+.ghud__legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ghud__legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  text-align: left;
+  padding: 4px 6px;
+  border-radius: var(--r-sm);
+  transition: background var(--d-fast) var(--ease-out);
+}
+.ghud__legend-item:hover {
+  background: rgb(var(--accent) / 0.1);
+}
+
+.ghud__legend-name {
+  font-family: var(--font-ui);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink));
+}
+
+.ghud__legend-act {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+}
+
+@media (max-height: 780px) {
+  .ghud__stage {
+    display: none;
+  }
+}

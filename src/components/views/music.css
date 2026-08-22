@@ -1,0 +1,326 @@
+/* ============================================================================
+   JARVIS — Music view
+   ========================================================================== */
+
+.musview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(420px, 520px) minmax(210px, 260px);
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+  padding: var(--ws-top) var(--hud-inset) var(--ws-bottom);
+  pointer-events: none;
+}
+
+.musview > * {
+  pointer-events: auto;
+}
+
+/* ---- Player -------------------------------------------------------------- */
+.musview__main {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.musview__art-wrap {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.2),
+    0 18px 44px -18px rgb(0 0 0 / 0.9);
+}
+
+.musview__art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.musview__art-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgb(var(--white) / 0.1);
+  pointer-events: none;
+}
+
+.musview__art-wrap[data-playing='true'] {
+  animation: mus-breathe 5s var(--ease-in-out) infinite;
+}
+
+@keyframes mus-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+.musview__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.musview__title {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: var(--t-lg);
+  font-weight: 500;
+  color: rgb(var(--ink-hi));
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.musview__artist {
+  font-family: var(--font-read);
+  font-size: var(--t-small);
+  color: rgb(var(--ink));
+}
+
+.musview__album {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+  letter-spacing: 0.04em;
+  margin-bottom: var(--s3);
+}
+
+/* ---- Progress ------------------------------------------------------------ */
+.musview__progress {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.musview__progress::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent) / 0.16);
+}
+
+.musview__progress-fill {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--accent) / 0.6), rgb(var(--accent-bright)));
+  box-shadow: 0 0 8px rgb(var(--accent) / 0.7);
+}
+
+.musview__progress-knob {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: rgb(var(--white));
+  box-shadow: 0 0 10px rgb(var(--accent) / 0.9);
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease-out);
+}
+.musview__progress:hover .musview__progress-knob,
+.musview__progress:focus-visible .musview__progress-knob {
+  opacity: 1;
+}
+
+.musview__times {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--s3);
+}
+
+/* ---- Transport ----------------------------------------------------------- */
+.musview__transport {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.musview__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: rgb(var(--ink-lo));
+  transition:
+    color var(--d-fast) var(--ease-out),
+    background var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+.musview__btn:hover {
+  color: rgb(var(--ink-hi));
+  background: rgb(var(--accent) / 0.12);
+  transform: scale(1.06);
+}
+.musview__btn:active {
+  transform: scale(0.95);
+}
+
+.musview__btn--play {
+  width: 38px;
+  height: 38px;
+  color: rgb(var(--ink-hi));
+  background: rgb(var(--accent) / 0.2);
+  border: 1px solid rgb(var(--accent) / 0.45);
+  box-shadow: 0 0 20px -6px rgb(var(--accent) / 0.8);
+}
+.musview__btn--play:hover {
+  background: rgb(var(--accent) / 0.34);
+}
+
+.musview__volume {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+  color: rgb(var(--ink-faint));
+}
+
+.musview__volume input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 74px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent) / 0.2);
+  cursor: pointer;
+}
+.musview__volume input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(var(--white));
+  box-shadow: 0 0 8px rgb(var(--accent) / 0.9);
+}
+.musview__volume input[type='range']::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(var(--white));
+  box-shadow: 0 0 8px rgb(var(--accent) / 0.9);
+}
+
+/* ---- Queue --------------------------------------------------------------- */
+.musview__queue ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.musview__queue button {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  padding: 5px;
+  border-radius: var(--r-sm);
+  text-align: left;
+  transition: background var(--d-fast) var(--ease-out);
+}
+.musview__queue button:hover {
+  background: rgb(var(--accent) / 0.09);
+}
+.musview__queue li[data-current='true'] button {
+  background: rgb(var(--accent) / 0.14);
+}
+
+.musview__queue-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  flex: none;
+  box-shadow: 0 0 0 1px rgb(var(--white) / 0.08);
+}
+
+.musview__queue-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.musview__queue-title {
+  font-family: var(--font-read);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.musview__queue-artist {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.musview__eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+.musview__eq i {
+  width: 2px;
+  background: rgb(var(--accent-bright));
+  border-radius: 1px;
+  animation: mus-eq 0.9s var(--ease-in-out) infinite;
+}
+.musview__eq i:nth-child(1) {
+  height: 40%;
+  animation-delay: 0s;
+}
+.musview__eq i:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.15s;
+}
+.musview__eq i:nth-child(3) {
+  height: 60%;
+  animation-delay: 0.3s;
+}
+
+@keyframes mus-eq {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .musview {
+    grid-template-columns: minmax(340px, 1fr);
+  }
+  .musview__queue {
+    display: none;
+  }
+}

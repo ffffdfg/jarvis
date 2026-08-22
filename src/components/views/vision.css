@@ -1,0 +1,423 @@
+/* ============================================================================
+   JARVIS — Vision view
+   ========================================================================== */
+
+.visview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(196px, 236px);
+  align-items: center;
+  align-content: center;
+  gap: var(--s5);
+  padding: var(--ws-top) var(--hud-inset) var(--ws-bottom) var(--hud-inset);
+  pointer-events: none;
+}
+
+.visview > * {
+  pointer-events: auto;
+}
+
+/* ---- Camera frame -------------------------------------------------------- */
+.visview__frame {
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  /* Native aspect of the camera plate — keeps detection boxes registered. */
+  aspect-ratio: 11 / 6;
+  justify-self: center;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid rgb(var(--accent) / 0.25);
+  background: rgb(var(--void));
+  box-shadow:
+    0 0 0 1px rgb(var(--accent) / 0.1),
+    0 30px 90px -30px rgb(0 0 0 / 0.95),
+    0 0 60px -20px rgb(var(--accent) / 0.4);
+}
+
+.visview__plate {
+  position: absolute;
+  inset: 0;
+}
+
+.visview__feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) contrast(1.05) brightness(0.62);
+  transition: filter var(--d-slow) var(--ease-out);
+}
+
+.visview__frame[data-active='false'] .visview__feed {
+  filter: saturate(0.1) brightness(0.28) blur(2px);
+}
+
+/* Cool tint so the plate sits inside the interface palette. */
+.visview__plate-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(var(--accent-deep) / 0.22), transparent 40%, rgb(var(--void) / 0.5)),
+    radial-gradient(80% 70% at 50% 50%, transparent 40%, rgb(var(--void) / 0.7));
+  mix-blend-mode: multiply;
+}
+
+.visview__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--accent) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.7;
+}
+
+.visview__crosshair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.visview__crosshair span {
+  position: absolute;
+  background: rgb(var(--accent) / 0.22);
+}
+.visview__crosshair span:first-child {
+  left: 50%;
+  top: 46%;
+  width: 1px;
+  height: 8%;
+}
+.visview__crosshair span:last-child {
+  top: 50%;
+  left: 46%;
+  height: 1px;
+  width: 8%;
+}
+
+.visview__sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  top: -30%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(var(--accent) / 0.1) 60%,
+    rgb(var(--accent-bright) / 0.16) 92%,
+    rgb(var(--accent-bright) / 0.5) 100%
+  );
+  animation: vis-sweep 3.6s var(--ease-in-out) infinite;
+}
+
+@keyframes vis-sweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(430%);
+    opacity: 0;
+  }
+}
+
+/* ---- Detection boxes ----------------------------------------------------- */
+.visview__box {
+  position: absolute;
+  border: 1px solid rgb(var(--accent) / 0.5);
+  background: rgb(var(--accent) / 0.04);
+  transition:
+    border-color var(--d-fast) var(--ease-out),
+    background var(--d-fast) var(--ease-out);
+}
+.visview__box:hover,
+.visview__box[data-focused='true'] {
+  border-color: rgb(var(--accent-bright) / 0.95);
+  background: rgb(var(--accent) / 0.12);
+}
+
+.visview__box-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid rgb(var(--accent-bright));
+}
+.visview__box-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.visview__box-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-left: 0;
+  border-bottom: 0;
+}
+.visview__box-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-right: 0;
+  border-top: 0;
+}
+.visview__box-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.visview__box-tag {
+  position: absolute;
+  top: -19px;
+  left: -1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  background: rgb(var(--void) / 0.85);
+  border: 1px solid rgb(var(--accent) / 0.4);
+  border-radius: 3px;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.visview__box-label {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--ink-hi));
+}
+
+.visview__box-conf {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--accent-bright));
+}
+
+/* ---- Frame chrome -------------------------------------------------------- */
+.visview__chrome {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.visview__chrome--bottom {
+  top: auto;
+  bottom: 10px;
+}
+.visview__chrome .hud-value {
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-lo) / 0.8);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.9);
+}
+
+.visview__rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 700;
+  letter-spacing: var(--track-hud);
+  color: rgb(var(--ink-faint));
+}
+.visview__rec-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--ink-faint));
+}
+.visview__rec[data-on='true'] {
+  color: rgb(var(--alert));
+}
+.visview__rec[data-on='true'] .visview__rec-dot {
+  background: rgb(var(--alert));
+  box-shadow: 0 0 9px rgb(var(--alert));
+  animation: vis-rec 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes vis-rec {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.visview__offline {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s4);
+  background: rgb(var(--void) / 0.5);
+}
+
+.visview__offline-text {
+  font-family: var(--font-display);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+}
+
+.visview__engage {
+  padding: 8px 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgb(var(--accent) / 0.45);
+  background: rgb(var(--accent) / 0.14);
+  font-family: var(--font-display);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--accent-bright));
+  transition:
+    background var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+.visview__engage:hover {
+  background: rgb(var(--accent) / 0.26);
+  transform: scale(1.03);
+}
+
+/* ---- Side panel ---------------------------------------------------------- */
+.visview__panel {
+  align-self: center;
+}
+
+.visview__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.visview__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.visview__stat-value {
+  font-family: var(--font-display);
+  font-size: var(--t-xl);
+  font-weight: 300;
+  color: rgb(var(--ink-hi));
+  line-height: 1;
+}
+
+.visview__list {
+  list-style: none;
+  margin: 0 0 var(--s3);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 90px;
+}
+
+.visview__list li {
+  display: grid;
+  grid-template-columns: 1fr 52px 22px;
+  align-items: center;
+  gap: var(--s2);
+  padding: 2px 4px;
+  border-radius: var(--r-sm);
+  transition: background var(--d-fast) var(--ease-out);
+}
+.visview__list li[data-focused='true'] {
+  background: rgb(var(--accent) / 0.12);
+}
+
+.visview__list-label {
+  font-family: var(--font-ui);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink));
+}
+
+.visview__list-bar {
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: rgb(var(--accent) / 0.15);
+  overflow: hidden;
+}
+.visview__list-bar span {
+  display: block;
+  height: 100%;
+  background: rgb(var(--accent-bright));
+  box-shadow: 0 0 6px rgb(var(--accent) / 0.8);
+  transition: width 200ms var(--ease-out);
+}
+
+.visview__list-conf {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-lo));
+  text-align: right;
+}
+
+.visview__list-empty {
+  font-family: var(--font-read);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink-faint));
+}
+
+.visview__analyze {
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--accent) / 0.3);
+  background: rgb(var(--accent) / 0.1);
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--accent-bright));
+  transition: background var(--d-fast) var(--ease-out);
+}
+.visview__analyze:hover:not(:disabled) {
+  background: rgb(var(--accent) / 0.2);
+}
+.visview__analyze:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.visview__summary {
+  margin: var(--s3) 0 0;
+  font-family: var(--font-read);
+  font-size: var(--t-tiny);
+  line-height: 1.55;
+  color: rgb(var(--ink-lo));
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .visview {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 210px);
+    gap: var(--s3);
+  }
+}

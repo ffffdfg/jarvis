@@ -1,0 +1,160 @@
+/* ============================================================================
+   JARVIS — Design Tokens
+   A restrained, premium holographic system. Dark substrate, luminous accents.
+   All color is expressed in channel triplets so alpha can be composed inline.
+   ========================================================================== */
+
+:root {
+  /* ---- Substrate ------------------------------------------------------- */
+  --void: 3 6 12;
+  --abyss: 5 9 18;
+  --hull: 9 14 26;
+  --plate: 14 21 36;
+
+  /* ---- Accent ramp (Electric Blue default) ----------------------------- */
+  --accent: 64 156 255;
+  --accent-bright: 132 200 255;
+  --accent-deep: 24 84 190;
+  --cyan: 86 226 240;
+  --violet: 138 124 255;
+  --white: 232 242 255;
+
+  /* ---- Semantic -------------------------------------------------------- */
+  --ok: 74 222 168;
+  --warn: 245 190 96;
+  --alert: 255 106 118;
+
+  /* ---- Text ------------------------------------------------------------ */
+  --ink-hi: 226 238 255;
+  --ink: 176 196 224;
+  --ink-lo: 122 142 172;
+  --ink-faint: 82 100 128;
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-display: 'Orbitron', 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-ui: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-read: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', monospace;
+
+  /* Micro-typography: the HUD lives at these sizes. */
+  --t-nano: 8.5px;
+  --t-micro: 9.5px;
+  --t-tiny: 10.5px;
+  --t-small: 12px;
+  --t-base: 14px;
+  --t-lg: 17px;
+  --t-xl: 22px;
+
+  --track-hud: 0.18em;
+  --track-label: 0.32em;
+
+  /* ---- Space ----------------------------------------------------------- */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* ---- Glass ----------------------------------------------------------- */
+  --glass-bg: linear-gradient(
+    150deg,
+    rgb(var(--accent) / 0.07) 0%,
+    rgb(var(--plate) / 0.5) 42%,
+    rgb(var(--abyss) / 0.62) 100%
+  );
+  --glass-edge: rgb(var(--accent) / 0.22);
+  --glass-edge-hi: rgb(var(--accent-bright) / 0.45);
+  --glass-blur: blur(22px) saturate(135%);
+
+  --shadow-panel:
+    0 1px 0 0 rgb(var(--accent-bright) / 0.1) inset,
+    0 0 0 1px rgb(var(--accent) / 0.1),
+    0 18px 60px -24px rgb(0 0 0 / 0.9),
+    0 0 42px -18px rgb(var(--accent) / 0.4);
+  --shadow-lift:
+    0 1px 0 0 rgb(var(--accent-bright) / 0.16) inset,
+    0 0 0 1px rgb(var(--accent) / 0.2),
+    0 26px 80px -28px rgb(0 0 0 / 0.95),
+    0 0 70px -20px rgb(var(--accent) / 0.55);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-glide: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --d-fast: 160ms;
+  --d-mid: 280ms;
+  --d-slow: 520ms;
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --hud-inset: clamp(18px, 2.2vw, 44px);
+  --z-bg: 0;
+  --z-stage: 10;
+  --z-panel: 30;
+  --z-hud: 40;
+  --z-overlay: 60;
+  --z-notify: 70;
+  --z-cursor: 90;
+  --z-boot: 100;
+}
+
+/* ---- Accent themes ------------------------------------------------------ */
+:root[data-accent='cyan'] {
+  --accent: 62 214 226;
+  --accent-bright: 148 244 250;
+  --accent-deep: 16 122 142;
+}
+:root[data-accent='violet'] {
+  --accent: 138 124 255;
+  --accent-bright: 190 178 255;
+  --accent-deep: 78 58 190;
+  --cyan: 128 180 255;
+}
+:root[data-accent='amber'] {
+  --accent: 245 176 92;
+  --accent-bright: 255 214 158;
+  --accent-deep: 176 106 24;
+  --cyan: 250 208 130;
+}
+:root[data-accent='mint'] {
+  --accent: 74 222 168;
+  --accent-bright: 158 246 212;
+  --accent-deep: 20 132 100;
+  --cyan: 120 236 214;
+}
+
+/* ---- Density ------------------------------------------------------------ */
+:root[data-density='compact'] {
+  --hud-inset: clamp(14px, 1.6vw, 28px);
+}
+
+/* ---- Workspace safe area -------------------------------------------------
+   Every workspace lays out inside these insets so nothing collides with the
+   status bar, the receded orb, the bottom-left telemetry, the gesture HUD or
+   the command bar. Defined once here rather than re-derived per view.     */
+:root {
+  /* --ws-top and the orb sizes are overwritten at runtime by useLayoutMetrics;
+     these values are the pre-hydration fallback. */
+  --ws-top: calc(var(--hud-inset) + 190px);
+  --ws-bottom: calc(var(--hud-inset) + 104px);
+  --ws-left: calc(var(--hud-inset) + 236px);
+  --ws-right: calc(var(--hud-inset) + 196px);
+  --orb-size: 460px;
+  --orb-receded: 132px;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --ws-left: calc(var(--hud-inset) + 200px);
+    --ws-right: calc(var(--hud-inset) + 20px);
+  }
+}

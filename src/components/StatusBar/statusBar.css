@@ -1,0 +1,213 @@
+/* ============================================================================
+   JARVIS — Top status bar
+   ========================================================================== */
+
+.statusbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-hud);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: var(--s4);
+  padding: var(--hud-inset) var(--hud-inset) var(--s3);
+  pointer-events: none;
+}
+
+.statusbar > * {
+  pointer-events: auto;
+}
+
+.statusbar__side {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding-top: 3px;
+  min-width: 0;
+}
+.statusbar__side--right {
+  justify-content: flex-end;
+}
+
+.statusbar__sep {
+  width: 1px;
+  height: 9px;
+  background: rgb(var(--accent) / 0.25);
+  flex: none;
+}
+
+/* ---- Identity ------------------------------------------------------------ */
+.statusbar__identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.statusbar__mark {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  font-weight: 800;
+  letter-spacing: 0.44em;
+  /* Optical correction: heavy letterspacing pushes the word right. */
+  text-indent: 0.44em;
+  color: rgb(var(--ink-hi));
+  line-height: 1;
+}
+
+.statusbar__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusbar__pip {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(var(--ok));
+  box-shadow: 0 0 9px rgb(var(--ok) / 0.9);
+  animation: sb-pip 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes sb-pip {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.statusbar__state-text {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  color: rgb(var(--ink-lo));
+}
+
+.statusbar__state[data-state='ALERT'] .statusbar__pip {
+  background: rgb(var(--alert));
+  box-shadow: 0 0 10px rgb(var(--alert));
+  animation-duration: 0.7s;
+}
+.statusbar__state[data-state='ALERT'] .statusbar__state-text {
+  color: rgb(var(--alert));
+}
+.statusbar__state[data-state='LISTENING'] .statusbar__pip,
+.statusbar__state[data-state='SPEAKING'] .statusbar__pip {
+  background: rgb(var(--accent-bright));
+  box-shadow: 0 0 10px rgb(var(--accent));
+}
+.statusbar__state[data-state='THINKING'] .statusbar__pip {
+  background: rgb(var(--violet));
+  box-shadow: 0 0 10px rgb(var(--violet));
+  animation-duration: 0.9s;
+}
+
+/* ---- Clock --------------------------------------------------------------- */
+.statusbar__clock {
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: rgb(var(--ink-hi));
+}
+
+.statusbar__coords {
+  color: rgb(var(--ink-faint));
+  white-space: nowrap;
+}
+
+/* ---- Notification bell --------------------------------------------------- */
+.statusbar__bell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-sm);
+  color: rgb(var(--ink-lo));
+  transition:
+    color var(--d-fast) var(--ease-out),
+    background var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+.statusbar__bell:hover {
+  color: rgb(var(--accent-bright));
+  background: rgb(var(--accent) / 0.1);
+  transform: scale(1.05);
+}
+
+.statusbar__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 3px;
+  border-radius: var(--r-pill);
+  background: rgb(var(--accent));
+  color: rgb(var(--void));
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 12px;
+  text-align: center;
+  box-shadow: 0 0 10px rgb(var(--accent) / 0.8);
+}
+
+/* ---- Workspace crumb ----------------------------------------------------- */
+.statusbar__crumb {
+  position: absolute;
+  top: calc(var(--hud-inset) + 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--accent) / 0.7);
+  padding: 3px 12px;
+  border: 1px solid rgb(var(--accent) / 0.2);
+  border-radius: var(--r-pill);
+  background: rgb(var(--abyss) / 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---- Focus mode ---------------------------------------------------------- */
+.statusbar--focus {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  padding-top: var(--s5);
+  opacity: 0.4;
+  transition: opacity var(--d-slow) var(--ease-out);
+}
+.statusbar--focus:hover {
+  opacity: 1;
+}
+.statusbar--focus .statusbar__mark {
+  font-size: var(--t-small);
+}
+
+@media (max-width: 1180px) {
+  .statusbar__coords {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .statusbar__side--left {
+    display: none;
+  }
+  .statusbar {
+    grid-template-columns: 1fr auto;
+  }
+}

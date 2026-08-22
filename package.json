@@ -1,0 +1,36 @@
+{
+  "name": "jarvis",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "npm run test:logic && npm run test:layout && npm run test:mount && npm run test:flows",
+    "test:logic": "node --import tsx --import ./test/css-stub-register.mjs test/logic.mjs",
+    "test:mount": "node --import tsx --import ./test/css-stub-register.mjs test/mount.mjs",
+    "test:flows": "node --import tsx --import ./test/css-stub-register.mjs test/flows.mjs",
+    "test:layout": "node --import tsx --import ./test/css-stub-register.mjs test/layout.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/orbitron": "^5.3.0",
+    "framer-motion": "^12.23.12",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^30.0.1",
+    "tsx": "^4.23.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.3"
+  }
+}

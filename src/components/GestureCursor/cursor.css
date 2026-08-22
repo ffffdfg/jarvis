@@ -1,0 +1,194 @@
+/* ============================================================================
+   JARVIS — Virtual reticle
+   ========================================================================== */
+
+.reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  color: rgb(var(--accent-bright));
+  will-change: transform;
+  contain: layout style;
+}
+
+.reticle__core {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(var(--accent-bright));
+  box-shadow:
+    0 0 8px rgb(var(--accent-bright) / 0.9),
+    0 0 20px rgb(var(--accent) / 0.6);
+  transition:
+    width var(--d-fast) var(--ease-out),
+    height var(--d-fast) var(--ease-out),
+    left var(--d-fast) var(--ease-out),
+    top var(--d-fast) var(--ease-out);
+}
+
+.reticle__ring {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+  transition:
+    opacity var(--d-mid) var(--ease-out),
+    scale var(--d-mid) var(--ease-out);
+  scale: 0.62;
+}
+
+.reticle__trail {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgb(var(--accent) / 0.8);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Selection pulse ring — fired on pointer down. */
+.reticle__pulse {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--accent-bright) / 0.9);
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.reticle[data-pressed='true'] .reticle__pulse {
+  animation: reticle-pulse 460ms var(--ease-out);
+}
+
+@keyframes reticle-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+.reticle[data-pressed='true'] .reticle__core {
+  width: 10px;
+  height: 10px;
+  left: -5px;
+  top: -5px;
+}
+
+/* ---- Lock state ---------------------------------------------------------- */
+.reticle__cross {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease-out);
+}
+
+.reticle__tick {
+  position: absolute;
+  background: currentColor;
+  box-shadow: 0 0 6px rgb(var(--accent) / 0.8);
+}
+.reticle__tick--n,
+.reticle__tick--s {
+  width: 1px;
+  height: 7px;
+  left: -0.5px;
+}
+.reticle__tick--n {
+  top: -26px;
+}
+.reticle__tick--s {
+  top: 19px;
+}
+.reticle__tick--e,
+.reticle__tick--w {
+  height: 1px;
+  width: 7px;
+  top: -0.5px;
+}
+.reticle__tick--e {
+  left: 19px;
+}
+.reticle__tick--w {
+  left: -26px;
+}
+
+.reticle[data-locked='true'] .reticle__cross {
+  opacity: 1;
+}
+.reticle[data-locked='true'] .reticle__ring {
+  opacity: 1;
+  scale: 0.86;
+}
+.reticle[data-locked='true'] .reticle__core {
+  width: 4px;
+  height: 4px;
+  left: -2px;
+  top: -2px;
+}
+
+/* ---- Target label -------------------------------------------------------- */
+.reticle__label {
+  position: absolute;
+  left: 26px;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--d-mid) var(--ease-out),
+    transform var(--d-mid) var(--ease-out);
+  white-space: nowrap;
+}
+
+.reticle[data-locked='true'] .reticle__label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reticle__label-text {
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--accent-bright) / 0.95);
+  text-shadow: 0 0 12px rgb(var(--accent) / 0.7);
+}
+
+.reticle__label-sub {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  letter-spacing: 0.06em;
+  color: rgb(var(--ink-lo));
+}
+
+/* Gesture mode makes the reticle larger and brighter — it becomes the hand. */
+.reticle[data-gesture='on'] .reticle__ring {
+  scale: 1;
+  opacity: 0.9;
+}
+.reticle[data-gesture='on'] .reticle__core {
+  box-shadow:
+    0 0 12px rgb(var(--accent-bright)),
+    0 0 34px rgb(var(--accent) / 0.8);
+}

@@ -1,0 +1,159 @@
+/* ============================================================================
+   JARVIS — Atmosphere layers
+   ========================================================================== */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+  background: rgb(var(--void));
+}
+
+/* Base radial: a single soft light source behind the orb. */
+.bg__base {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      120% 90% at 50% 42%,
+      rgb(var(--accent) / 0.11) 0%,
+      rgb(var(--accent-deep) / 0.06) 28%,
+      transparent 62%
+    ),
+    radial-gradient(80% 60% at 50% 118%, rgb(var(--violet) / 0.08) 0%, transparent 58%),
+    linear-gradient(180deg, rgb(var(--abyss)) 0%, rgb(var(--void)) 58%, rgb(2 4 9) 100%);
+}
+
+/* Slow aurora drift — two large, very low-opacity blobs. */
+.bg__aurora {
+  position: absolute;
+  inset: -25%;
+  background:
+    radial-gradient(38% 30% at 22% 28%, rgb(var(--accent) / 0.1), transparent 70%),
+    radial-gradient(34% 28% at 78% 68%, rgb(var(--violet) / 0.09), transparent 70%),
+    radial-gradient(30% 24% at 62% 18%, rgb(var(--cyan) / 0.06), transparent 70%);
+  filter: blur(48px);
+  animation: bg-drift 64s ease-in-out infinite alternate;
+  opacity: 0.85;
+}
+
+@keyframes bg-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+  }
+}
+
+/* Perspective grid: a faint floor plane, fading before it reaches the orb. */
+.bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--accent) / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(120% 85% at 50% 50%, transparent 30%, #000 72%, #000 100%);
+  -webkit-mask-image: radial-gradient(120% 85% at 50% 50%, transparent 30%, #000 72%, #000 100%);
+  opacity: 0.5;
+  animation: bg-grid 34s linear infinite;
+}
+
+@keyframes bg-grid {
+  to {
+    background-position:
+      64px 64px,
+      64px 64px;
+  }
+}
+
+.bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(105% 78% at 50% 46%, transparent 42%, rgb(0 0 0 / 0.62) 100%);
+}
+
+.bg__motes {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* A single travelling scanline — the tell that this is a projection. */
+.bg__scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  top: -140px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgb(var(--accent) / 0.045) 45%,
+    rgb(var(--accent-bright) / 0.07) 50%,
+    rgb(var(--accent) / 0.045) 55%,
+    transparent
+  );
+  animation: bg-scan 13s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes bg-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100vh + 280px));
+    opacity: 0;
+  }
+}
+
+/* Diagnostic sweep, only during an active scan. */
+.bg__sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgb(var(--accent) / 0.1) 12deg,
+    transparent 34deg
+  );
+  animation: bg-sweep 2.4s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes bg-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Film grain via an inline SVG turbulence — no network request. */
+.bg__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Alert state tints the whole atmosphere, briefly. */
+.bg[data-state='ALERT'] .bg__base {
+  background:
+    radial-gradient(120% 90% at 50% 42%, rgb(var(--alert) / 0.12) 0%, transparent 62%),
+    linear-gradient(180deg, rgb(var(--abyss)) 0%, rgb(var(--void)) 58%, rgb(2 4 9) 100%);
+  transition: background var(--d-slow) var(--ease-out);
+}

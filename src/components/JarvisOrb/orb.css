@@ -1,0 +1,63 @@
+/* ============================================================================
+   JARVIS Orb — shell styles
+   The canvas carries the visual; these rules only handle placement and the
+   DOM-side accents that are cheaper than shader work.
+   ========================================================================== */
+
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  /* Promote to its own layer — the orb repaints every frame. */
+  will-change: transform;
+  transform: translateZ(0);
+  contain: layout paint size;
+}
+
+.orb__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Thin rotating instrument ring drawn in DOM — crisper than a shader ring at
+   1× and effectively free. */
+.orb-instrument {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: rgb(var(--accent) / 0.5);
+}
+
+.orb-instrument svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orb-instrument__ring {
+  transform-origin: 50% 50%;
+  animation: orb-rot 64s linear infinite;
+}
+.orb-instrument__ring--rev {
+  animation: orb-rot 92s linear infinite reverse;
+}
+.orb-instrument__ticks {
+  transform-origin: 50% 50%;
+  animation: orb-rot 148s linear infinite;
+}
+
+@keyframes orb-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* State-linked emphasis on the instrument ring. */
+.orb[data-state='THINKING'] ~ .orb-instrument .orb-instrument__ring {
+  animation-duration: 14s;
+}
+.orb[data-state='ALERT'] ~ .orb-instrument {
+  color: rgb(var(--alert) / 0.6);
+}

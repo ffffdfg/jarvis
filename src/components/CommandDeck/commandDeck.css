@@ -1,0 +1,150 @@
+/* ============================================================================
+   JARVIS — Command deck
+   ========================================================================== */
+
+.deck__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgb(var(--void) / 0.62);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.deck {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: calc(var(--z-overlay) + 1);
+  width: min(560px, calc(100vw - 80px));
+  max-height: min(560px, 76vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, rgb(var(--accent) / 0.08), rgb(var(--abyss) / 0.94));
+  border: 1px solid rgb(var(--accent) / 0.24);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.deck__search {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4);
+  border-bottom: 1px solid rgb(var(--accent) / 0.14);
+  color: rgb(var(--ink-faint));
+}
+
+.deck__search input {
+  flex: 1;
+  font-family: var(--font-read);
+  font-size: var(--t-base);
+  color: rgb(var(--ink-hi));
+}
+.deck__search input::placeholder {
+  color: rgb(var(--ink-faint));
+}
+
+.deck__search kbd,
+.deck__foot kbd,
+.deck__hint {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  padding: 2px 5px;
+  border-radius: 3px;
+  border: 1px solid rgb(var(--accent) / 0.2);
+  background: rgb(var(--plate) / 0.5);
+  color: rgb(var(--ink-faint));
+  line-height: 1.2;
+}
+
+.deck__list {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--s3) var(--s2) var(--s3);
+}
+
+.deck__list section + section {
+  margin-top: var(--s3);
+}
+
+.deck__group {
+  display: block;
+  padding: 0 var(--s3) 5px;
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 700;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint) / 0.8);
+}
+
+.deck__list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.deck__list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  padding: 8px var(--s3);
+  border-radius: var(--r-md);
+  text-align: left;
+  transition:
+    background var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out);
+}
+
+.deck__list button[data-active='true'] {
+  background: rgb(var(--accent) / 0.16);
+  box-shadow: inset 2px 0 0 rgb(var(--accent-bright));
+}
+
+.deck__label {
+  font-family: var(--font-read);
+  font-size: var(--t-small);
+  color: rgb(var(--ink));
+}
+.deck__list button[data-active='true'] .deck__label {
+  color: rgb(var(--ink-hi));
+}
+
+.deck__empty {
+  margin: var(--s4) var(--s3);
+  font-family: var(--font-read);
+  font-size: var(--t-small);
+  color: rgb(var(--ink-faint));
+}
+
+.deck__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid rgb(var(--accent) / 0.14);
+  font-family: var(--font-display);
+  font-size: var(--t-nano);
+  font-weight: 600;
+  letter-spacing: var(--track-hud);
+  text-transform: uppercase;
+  color: rgb(var(--ink-faint));
+}
+.deck__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.deck__foot span:last-child {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}

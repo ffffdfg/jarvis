@@ -1,0 +1,138 @@
+/* ============================================================================
+   JARVIS — Files view
+   ========================================================================== */
+
+.fileview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  padding: var(--ws-top) var(--hud-inset) var(--ws-bottom);
+  pointer-events: none;
+}
+
+.fileview__panel {
+  pointer-events: auto;
+  width: min(720px, calc(100vw - 120px));
+}
+
+.fileview__filter {
+  width: 100%;
+  padding: 7px 11px;
+  margin-bottom: var(--s3);
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--accent) / 0.16);
+  background: rgb(var(--void) / 0.45);
+  font-family: var(--font-read);
+  font-size: var(--t-small);
+  color: rgb(var(--ink-hi));
+}
+.fileview__filter::placeholder {
+  color: rgb(var(--ink-faint));
+}
+.fileview__filter:focus {
+  border-color: rgb(var(--accent) / 0.45);
+}
+
+.fileview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: var(--s2);
+}
+
+.fileview__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  border: 1px solid rgb(var(--accent) / 0.12);
+  background: rgb(var(--plate) / 0.3);
+  text-align: left;
+  transition:
+    border-color var(--d-fast) var(--ease-out),
+    background var(--d-fast) var(--ease-out),
+    transform var(--d-fast) var(--ease-out);
+}
+.fileview__card:hover {
+  border-color: rgb(var(--accent) / 0.4);
+  background: rgb(var(--accent) / 0.09);
+  transform: translateY(-2px);
+}
+.fileview__card[data-selected='true'] {
+  border-color: rgb(var(--accent) / 0.6);
+  background: rgb(var(--accent) / 0.15);
+  box-shadow: 0 0 26px -8px rgb(var(--accent) / 0.8);
+}
+
+.fileview__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: rgb(var(--accent) / 0.1);
+  color: rgb(var(--accent-bright));
+  margin-bottom: 2px;
+}
+.fileview__icon[data-kind='folder'] {
+  color: rgb(var(--cyan));
+}
+.fileview__icon[data-kind='image'] {
+  color: rgb(var(--violet));
+}
+.fileview__icon[data-kind='audio'] {
+  color: rgb(var(--ok));
+}
+.fileview__icon[data-kind='archive'] {
+  color: rgb(var(--warn));
+}
+
+.fileview__name {
+  font-family: var(--font-read);
+  font-size: var(--t-tiny);
+  color: rgb(var(--ink-hi));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileview__meta,
+.fileview__mod {
+  font-family: var(--font-mono);
+  font-size: var(--t-nano);
+  color: rgb(var(--ink-faint));
+}
+
+.fileview__preview {
+  overflow: hidden;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid rgb(var(--accent) / 0.12);
+}
+
+.fileview__preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+
+.fileview__preview-name {
+  font-family: var(--font-read);
+  font-size: var(--t-base);
+  color: rgb(var(--ink-hi));
+}
+
+.fileview__preview-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s3);
+}
+.fileview__preview-body > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
